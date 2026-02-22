@@ -1,0 +1,74 @@
+/* src/components/BottomBar.css */
+.bottom-bar {
+  position: relative;
+  margin-top: 30px; /* تحت النصوص مباشرة */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: rgba(0,0,0,0.1);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 0.5rem 1.5rem;
+  border-radius: 22px;
+  box-shadow: 0 0 15px rgba(255,255,255,0.2);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+.bottom-bar.slide-up {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bottom-bar span {
+  font-weight: bold;
+  color: #cdb4ff;
+}
+
+.bottom-bar .icons a {
+  color: #cdb4ff;
+  font-size: 1.4rem;
+  transition: transform 0.3s, filter 0.3s;
+}
+
+.bottom-bar .icons a:hover {
+  transform: scale(1.3);
+  filter: drop-shadow(0 0 5px #cdb4ff);
+}
+
+/* ========================= */
+/* Responsive Adjustments */
+/* ========================= */
+@media (max-width: 1024px) {
+  .bottom-bar {
+    padding: 0.4rem 1rem;
+    gap: 0.8rem;
+  }
+  .bottom-bar .icons a {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .bottom-bar {
+    padding: 0.35rem 0.8rem;
+    gap: 0.6rem;
+    margin-top: 25px;
+  }
+  .bottom-bar .icons a {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .bottom-bar {
+    padding: 0.25rem 0.5rem;
+    gap: 0.4rem;
+    margin-top: 20px;
+    border-radius: 18px;
+  }
+  .bottom-bar .icons a {
+    font-size: 0.9rem;
+  }
+}

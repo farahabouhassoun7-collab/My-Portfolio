@@ -1,0 +1,166 @@
+/* ================== ABOUT ME SECTION ================== */
+.about-section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  padding: 40px 20px;
+
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+.about-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================== ABOUT CONTAINER ================== */
+.about-center-container {
+  display: flex;
+  flex-direction: row;      
+  gap: 40px;                
+  width: 100%;
+  max-width: 1200px;
+  align-items: center;
+  flex-wrap: nowrap;        
+}
+
+/* ================== TEXT SIDE ================== */
+.about-text-section {
+  flex: 0 0 55%;            
+  min-width: 0;             
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ===== TITLE ===== */
+.about-title {
+  font-size: 2.2rem;        /* صغرنا الخط شوي */
+  color: #9874e0;
+  margin-bottom: 20px;
+  font-weight: 550;
+
+  opacity: 0;
+  transform: translateX(-80px);
+}
+
+.about-section.visible .about-title {
+  animation: slideInLeft 0.7s ease forwards;
+}
+
+/* ===== PARAGRAPHS ===== */
+.about-text p {
+  font-size: 1rem;           /* صغرنا الخط شوي */
+  color: #d0bfff;
+  line-height: 1.6;
+
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* تسلسل ظهور النصوص */
+.about-section.visible .about-text p:nth-child(1) { animation: fadeUp 0.6s ease forwards; animation-delay: 0.8s; }
+.about-section.visible .about-text p:nth-child(2) { animation: fadeUp 0.6s ease forwards; animation-delay: 1s; }
+.about-section.visible .about-text p:nth-child(3) { animation: fadeUp 0.6s ease forwards; animation-delay: 1.2s; }
+.about-section.visible .about-text p:nth-child(4) { animation: fadeUp 0.6s ease forwards; animation-delay: 1.4s; }
+.about-section.visible .about-text p:nth-child(5) { animation: fadeUp 0.6s ease forwards; animation-delay: 1.6s; }
+.about-section.visible .about-text p:nth-child(6) { animation: fadeUp 0.6s ease forwards; animation-delay: 1.8s; }
+
+/* ================== IMAGE SIDE ================== */
+.about-image-section {
+  flex: 0 0 45%;           
+  min-width: 0;            
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: translateX(100px);
+}
+
+.about-section.visible .about-image-section {
+  animation: slideInRight 0.9s ease forwards;
+  animation-delay: 2.1s;
+}
+
+/* ===== IMAGE WRAPPER ===== */
+.image-wrapper {
+  width: 100%;
+  max-width: 380px;
+  height: 500px;
+  border-radius: 40px;
+  overflow: hidden;
+
+  background:#a98be4;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  position: relative;
+
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35),
+              0 0 50px rgba(208, 191, 255, 0.35);
+
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.image-wrapper:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.45),
+              0 0 70px rgba(208, 191, 255, 0.55);
+}
+
+/* ===== IMAGE ===== */
+.about-image {
+  width: 105%;
+  height: 105%;
+  object-fit: cover;
+  border-radius: 28px;
+
+  transform: translateY(20px);
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.image-wrapper:hover .about-image {
+  transform: translateY(0px) scale(1.03);
+  filter: brightness(1.08);
+}
+
+/* ================== ANIMATIONS ================== */
+@keyframes slideInLeft { to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInRight { to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+/* ================== RESPONSIVE ================== */
+
+/* شاشات متوسطة: تصغير تدريجي بدون تغيير التصميم */
+@media (max-width: 1024px) {
+  .about-center-container { gap: 30px; }
+
+  .image-wrapper { max-width: 300px; height: 400px; }
+  .about-text-section { flex: 0 0 55%; }
+  .about-image-section { flex: 0 0 45%; }
+
+  /* تصغير الخط تدريجيًا */
+  .about-title { font-size: 2rem; }
+  .about-text p { font-size: 0.95rem; }
+}
+
+/* شاشات صغيرة: عمودي، الصورة فوق النص */
+@media (max-width: 640px) {
+  .about-center-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .about-image-section { order: 1; }
+  .about-text-section { order: 2; }
+
+  .image-wrapper { max-width: 240px; height: 320px; }
+
+  .about-title { font-size: 1.8rem; text-align: center; }
+  .about-text p { font-size: 0.9rem; text-align: center; }
+}

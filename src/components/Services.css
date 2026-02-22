@@ -1,0 +1,132 @@
+.services-section {
+  padding: 140px 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.services-container {
+  width: 100%;
+  max-width: 1300px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+/* ===== Title ===== */
+
+.services-title {
+  font-size: 2.5rem;
+  font-weight: 550;
+  color: #9874e0;
+  margin-bottom: 80px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s ease;
+}
+
+.services-title.show-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== 3D Wrapper ===== */
+
+.services-3d-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  perspective: 1200px;
+}
+
+/* ===== Card ===== */
+
+.service-card {
+  width: 280px;
+  height: 320px;
+  opacity: 0;
+  transform: translateY(80px) rotateY(40deg) scale(0.8);
+  transition: 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.service-card.show-card {
+  opacity: 1;
+  transform: translateY(0) rotateY(0deg) scale(1);
+}
+
+.card-inner {
+  height: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  border-radius: 25px;
+  padding: 30px 20px;
+  transition: 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow فضائي */
+.card-inner::before {
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  background: radial-gradient(
+    circle at center,
+    rgba(180, 0, 255, 0.3),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: 0.5s ease;
+}
+
+.service-card:hover .card-inner::before {
+  opacity: 1;
+}
+
+/* Hover 3D */
+
+.service-card:hover {
+  transform: translateY(-15px) scale(1.05);
+}
+
+.service-card:hover .card-inner {
+  box-shadow: 0 0 50px rgba(180, 0, 255, 0.7);
+}
+
+/* Content */
+
+.service-icon {
+  font-size: 3rem;
+  color: #b400ff;
+  margin-bottom: 45px;
+}
+
+.service-card h3 {
+  font-size: 1.4rem;
+  color: #e0c3ff;
+  margin-bottom: 25px;
+}
+
+.service-card p {
+  font-size: 0.95rem;
+  color: #d0bfff;
+  line-height: 1.6;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .services-3d-wrapper {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .service-card {
+    width: 85%;
+    max-width: 350px;
+  }
+}

@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+
+.center-container{
+    @apply mx-auto container px-4 ;
+}
+ 

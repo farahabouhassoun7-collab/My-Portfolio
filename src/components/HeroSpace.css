@@ -1,0 +1,57 @@
+.hero-space {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: radial-gradient(ellipse at bottom, #220033 0%, #000000 100%);
+  overflow: hidden;
+  z-index: -1;
+}
+
+/* النجوم */
+.hero-space::after {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: transparent;
+  box-shadow:
+    100px 200px #fff,
+    300px 400px #fff,
+    500px 100px #fff,
+    700px 300px #fff,
+    900px 500px #fff,
+    1200px 200px #fff,
+    1400px 400px #fff,
+    1600px 100px #fff,
+    1800px 300px #fff,
+    2000px 600px #fff;
+  animation: starsMove 80s linear infinite;
+  opacity: 0.8;
+}
+
+/* حركة النجوم */
+@keyframes starsMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-800px, 400px); }
+}
+
+/* ضبابية خفيفة */
+.hero-space::before {
+  content: "";
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  top: -25%;
+  left: -25%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.05) 0%, transparent 70%);
+  animation: fogMove 60s linear infinite;
+}
+
+@keyframes fogMove {
+  0% { transform: translate(0,0) rotate(0deg); }
+  100% { transform: translate(50px,50px) rotate(360deg); }
+}

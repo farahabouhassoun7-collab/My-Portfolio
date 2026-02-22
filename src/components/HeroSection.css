@@ -1,0 +1,138 @@
+/* ======= Section Container ======= */
+.hero-section {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+  padding: 0 20px; /* مسافة من الأطراف للشاشات الصغيرة */
+}
+
+/* ======= Hello World ======= */
+.hello-text {
+  text-align: center;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 0 20px #b400ff, 0 0 40px #b400ff, 0 0 80px #ffffff;
+  animation: dropFromSpace 3.5s ease forwards;
+  font-size: clamp(2.5rem, 8vw, 6rem); /* responsive حجم */
+}
+
+/* ======= Animations Hello ======= */
+@keyframes dropFromSpace {
+  0% { opacity: 0; transform: translateY(-300px) scale(0.6); }
+  60% { opacity: 1; transform: translateY(20px) scale(1.05); }
+  75% { transform: translateY(-10px) scale(0.98); }
+  90% { transform: translateY(5px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); }
+}
+
+/* ======= Intro Wrapper ======= */
+.intro-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40px;
+  gap: 10px; /* مسافة بين العناصر */
+  text-align: center;
+}
+
+/* ======= I am Farah ======= */
+.name-slide {
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: #cdb4ff;
+  margin-bottom: 6px;
+  opacity: 0;
+  transform: translateY(-50px);
+  animation: slideDown 1s forwards;
+}
+
+.name-slide span {
+  display: block;
+  font-size: clamp(4rem, 12vw, 6rem); /* responsive حجم الاسم */
+  font-weight: 800;
+  background: linear-gradient(135deg, #e0c3ff, #9d4edd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 15px rgba(157, 78, 221, 0.35);
+}
+
+.name-slide span {
+  background: linear-gradient(90deg, #e0c3ff, #9d4edd, #b400ff);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  color: transparent;
+  transition: background-position 0.5s ease;
+}
+
+.name-slide span:hover {
+  background-position: 100% 0;
+}
+/* ======= Animation Slide Down ======= */
+@keyframes slideDown {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ======= Typewriter ======= */
+.typewriter {
+  font-size: 1.5rem;
+  color: #cdb4ff;
+  letter-spacing: 2px;
+  font-weight: 300;
+}
+
+.typewriter span {
+  opacity: 0;
+  animation: letterAppear 0.3s forwards;
+}
+
+@keyframes letterAppear {
+  to { opacity: 1; }
+}
+
+/* ======= Creative Sentence ======= */
+.creative-text {
+  font-size: 1.2rem;
+  color: #d0bfff;
+  opacity: 0;
+  animation: fadeIn 1s 0.8s forwards;
+  margin-top: 15px;
+}
+
+/* ======= Fade In Animation ======= */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* ======= Media Queries ======= */
+
+/* Small devices (phones) */
+@media (max-width: 640px) {
+  .name-slide { font-size: 1.5rem; }
+  .name-slide span { font-size: 3rem; }
+  .typewriter { font-size: 1rem; }
+  .creative-text { font-size: 0.9rem; margin-top: 10px; }
+}
+
+/* Medium devices (tablets) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .name-slide { font-size: 1.8rem; }
+  .name-slide span { font-size: 4.5rem; }
+  .typewriter { font-size: 1.3rem; }
+  .creative-text { font-size: 1rem; }
+}
+
+/* Large devices (desktops) */
+@media (min-width: 1025px) {
+  .name-slide { font-size: 2rem; }
+  .name-slide span { font-size: 5.5rem; }
+  .typewriter { font-size: 1.5rem; }
+  .creative-text { font-size: 1.2rem; }
+}
